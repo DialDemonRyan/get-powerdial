@@ -6,7 +6,7 @@
 <title>PowerDial</title>
 <meta name="description" content="A power dialer for VS Connect. Load a list, press Start, talk to whoever picks up.">
 <meta property="og:title" content="PowerDial: a power dialer for VS Connect">
-<meta property="og:description" content="Load a list, press Start, talk to whoever picks up. Free download for Windows.">
+<meta property="og:description" content="Load a list, press Start, talk to whoever picks up. Free download for Windows and Mac.">
 <meta property="og:image" content="https://dialdemonryan.github.io/get-powerdial/img/og.png">
 <meta property="og:url" content="https://dialdemonryan.github.io/get-powerdial/">
 <meta name="twitter:card" content="summary_large_image">
@@ -81,6 +81,7 @@ section.block { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var
 .steps h3 { font: 600 20px var(--sans); }
 .steps p { color: var(--text-2); font-size: 15.5px; }
 .steps kbd { font: 600 .88em var(--sans); background: var(--raise); border: 1px solid var(--line); border-bottom-width: 2px; padding: 1px 7px; border-radius: 6px; color: var(--text); }
+.faq code { font: .86em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--raise); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; color: var(--text); overflow-wrap: anywhere; }
 
 .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .feat + .feat { margin-top: clamp(48px, 7vw, 80px); }
@@ -158,7 +159,7 @@ footer a { color: var(--text-2); }
     <div class="wrap">
       <div class="head"><span class="kicker">How it works</span><h2>Dialing in about ten minutes.</h2><p>Setup opens by itself the first time and ends with a test call to your own cell.</p></div>
       <ol class="steps">
-        <li><h3>Download and install</h3><p>One file, installs in seconds. Windows warns once because this build isn’t signed yet: click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p></li>
+        <li><h3>Download and install</h3><p id="step-install">One file, installs in seconds. Windows warns once because this build isn’t signed yet: click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p></li>
         <li><h3>Ask for access</h3><p>PowerDial opens on a lock screen. Send your name and email; it unlocks by itself as soon as the owner approves you.</p></li>
         <li><h3>Run setup</h3><p>Seven short steps check VS Connect, your headset and mic, then call your cell to prove PowerDial hears both sides.</p></li>
       </ol>
@@ -197,10 +198,10 @@ footer a { color: var(--text-2); }
     <div class="wrap">
       <div class="head"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
       <div class="faq">
-        <details><summary>What do I need?</summary><p>Windows 10 or 11 (64-bit), VS Connect signed in to your VanillaSoft seat, and a headset with a microphone. Chrome only if you’ll dial from Google Sheets or Bravo.</p></details>
+        <details><summary>What do I need?</summary><p>A Windows 10 or 11 PC (64-bit), or a Mac with Apple silicon (M1 or newer) on macOS 13 or later. Plus VS Connect signed in to your VanillaSoft seat, and a headset with a microphone. Chrome only if you’ll dial from Google Sheets or Bravo.</p></details>
         <details><summary>Why does Windows warn me when I install it?</summary><p>This build isn’t code-signed yet, so Windows SmartScreen doesn’t recognize it. Click More info, then Run anyway. You can check the file against the SHA-256 at the bottom of this page.</p></details>
         <details><summary>Who can use it?</summary><p>Anyone can download it, but it stays on a lock screen until the owner approves you. Approval is per computer and happens from inside the app.</p></details>
-        <details><summary>Is there a Mac version?</summary><p>Yes, and it’s coming here soon. The Mac version also has Auto mode, which only brings you real people.</p></details>
+        <details><summary>Why does my Mac say it can’t verify PowerDial?</summary><p>The Mac version isn’t notarized by Apple yet. Open the download, drag PowerDial into Applications and open it. When your Mac says it couldn’t verify PowerDial, click Done, then open System Settings → Privacy &amp; Security, scroll down to Security and click Open Anyway next to PowerDial. You only do this once. Then allow the microphone and the other permissions macOS asks for. If your Mac says PowerDial is damaged instead, run <code>xattr -dr com.apple.quarantine /Applications/PowerDial.app</code> in Terminal and open it again.</p></details>
         <details><summary>Does it need AI keys?</summary><p>No. Dialing works without them. Add your own Deepgram and Groq keys for live transcripts and call notes; they’re tested before saving and never leave your computer.</p></details>
         <details><summary>How do I update it?</summary><p>Download the new version here and run it over the old one. Your settings and history stay.</p></details>
       </div>
@@ -220,7 +221,8 @@ footer a { color: var(--text-2); }
 
 <footer>
   <div class="wrap">
-    <div class="row"><span>PowerDial v3.0.0 for Windows</span><span><a href="https://github.com/DialDemonRyan/get-powerdial/releases">All releases</a></span></div>
+    <div class="row"><span>PowerDial v3.0.0 for Windows and Mac</span><span><a href="https://github.com/DialDemonRyan/get-powerdial/releases">All releases</a></span></div>
+    <span class="sum">SHA-256 PowerDial-mac-arm64.dmg · 11ae97135f7fb6781b77e6f14125668917c06e7ef13d1fec72417d4f79863205</span>
     <span class="sum">SHA-256 PowerDial-Setup-x64.exe · ed87373312a2c1d8c04f8cea30fa174f8591e9a78e73bd4c30ed02ffc2d66d2e</span>
     <span>VS Connect and VanillaSoft are their owners’ products. PowerDial works alongside them and isn’t made by them.</span>
   </div>
@@ -232,14 +234,23 @@ footer a { color: var(--text-2); }
   var mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile);
   var mac = !mobile && /Mac/i.test(plat + ' ' + ua);
   var label = document.getElementById('dl-label'), meta = document.getElementById('dl-meta'), alt = document.getElementById('dl-alt');
+  var WIN = 'https://github.com/DialDemonRyan/get-powerdial/releases/latest/download/PowerDial-Setup-x64.exe', MAC = 'https://github.com/DialDemonRyan/get-powerdial/releases/latest/download/PowerDial-mac-arm64.dmg';
+  function intelMac() {   // Chrome names the GPU; Safari says "Apple GPU" either way, so this only catches some Intel Macs
+    try { var g = document.createElement('canvas').getContext('webgl'), e = g && g.getExtension('WEBGL_debug_renderer_info');
+      return !!e && /Intel/i.test(String(g.getParameter(e.UNMASKED_RENDERER_WEBGL))); } catch (x) { return false; }
+  }
   if (mac) {
-    label.textContent = 'Mac version coming soon';
-    document.getElementById('dl').setAttribute('aria-disabled', 'true');
-    document.getElementById('dl').removeAttribute('href');
+    var dls = document.querySelectorAll('[data-dl]');
+    for (var i = 0; i < dls.length; i++) { dls[i].href = MAC; var t = dls[i].querySelector('span'); if (t) t.textContent = 'Download for Mac'; }
+    meta.textContent = intelMac() ? 'This Mac has an Intel chip. PowerDial for Mac needs Apple silicon (M1 or newer).' : 'v3.0.0 · Mac with Apple silicon (M1 or newer), macOS 13+ · 117 MB';
+    document.getElementById('step-install').innerHTML = 'Open the download and drag PowerDial into Applications. Your Mac stops it once because it isn’t notarized yet: open System Settings → Privacy &amp; Security and click <kbd>Open Anyway</kbd>.';
     alt.hidden = false;
-    alt.innerHTML = 'On a Windows PC? <a href="https://github.com/DialDemonRyan/get-powerdial/releases/latest/download/PowerDial-Setup-x64.exe">Download for Windows</a>';
+    alt.innerHTML = 'On a Windows PC? <a href="' + WIN + '">Download for Windows</a>';
   } else if (mobile) {
     meta.textContent = 'PowerDial runs on a computer. Open this page there, or download now and move the file.';
+  } else {
+    alt.hidden = false;
+    alt.innerHTML = 'On a Mac? <a href="' + MAC + '">Download for Mac</a> (Apple silicon)';
   }
 })();
 </script>
