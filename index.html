@@ -147,7 +147,7 @@ footer a { color: var(--text-2); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
           <span id="dl-label">Download for Windows</span>
         </a>
-        <span class="meta" id="dl-meta">v3.0.5 · Windows 10 or 11, 64-bit · 117 MB</span>
+        <span class="meta" id="dl-meta">v3.0.6 · Windows 10 or 11, 64-bit · 117 MB</span>
         <span class="alt" id="dl-alt" hidden></span>
         <span class="gate">Free to download. Access is approved by the owner.</span>
       </div>
@@ -221,9 +221,9 @@ footer a { color: var(--text-2); }
 
 <footer>
   <div class="wrap">
-    <div class="row"><span>PowerDial v3.0.5 for Windows and Mac</span><span><a href="https://github.com/DialDemonRyan/get-powerdial/releases">All releases</a></span></div>
-    <span class="sum">SHA-256 PowerDial-mac-arm64.dmg · 81ddbe0ce374e576f64f97d573e220edcd752db90316a595005ab4809ecb8879</span>
-    <span class="sum">SHA-256 PowerDial-Setup-x64.exe · 72cb46dc9a4b9b9f67b6a229fdebbba6e8f8c658c8d934c2a587a17a9e10fa55</span>
+    <div class="row"><span>PowerDial v3.0.6 for Windows and Mac</span><span><a href="https://github.com/DialDemonRyan/get-powerdial/releases">All releases</a></span></div>
+    <span class="sum">SHA-256 PowerDial-mac-arm64.dmg · f276a446b99768adcba151cc3624fa7cd7156c9aab3d3de2036b03df484b9b2f</span>
+    <span class="sum">SHA-256 PowerDial-Setup-x64.exe · c7f54a06c9b85689ad039c38bca3500969b79fe0384a90818ca404c43ab7f139</span>
     <span>VS Connect and VanillaSoft are their owners’ products. PowerDial works alongside them and isn’t made by them.</span>
   </div>
 </footer>
@@ -242,7 +242,7 @@ footer a { color: var(--text-2); }
   if (mac) {
     var dls = document.querySelectorAll('[data-dl]');
     for (var i = 0; i < dls.length; i++) { dls[i].href = MAC; var t = dls[i].querySelector('span'); if (t) t.textContent = 'Download for Mac'; }
-    meta.textContent = intelMac() ? 'This Mac has an Intel chip. PowerDial for Mac needs Apple silicon (M1 or newer).' : 'v3.0.5 · Mac with Apple silicon (M1 or newer), macOS 13+ · 117 MB';
+    meta.textContent = intelMac() ? 'This Mac has an Intel chip. PowerDial for Mac needs Apple silicon (M1 or newer).' : 'v3.0.6 · Mac with Apple silicon (M1 or newer), macOS 13+ · 117 MB';
     document.getElementById('step-install').innerHTML = 'Open the download and drag PowerDial into Applications. Your Mac stops it once because it isn’t notarized yet: open System Settings → Privacy &amp; Security and click <kbd>Open Anyway</kbd>.';
     alt.hidden = false;
     alt.innerHTML = 'On a Windows PC? <a href="' + WIN + '">Download for Windows</a>';
